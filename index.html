@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tải ThienEdu MathType cho Windows — Chuyển LaTeX &amp; Equation sang MathType siêu tốc</title>
+  <meta name="description" content="ThienEdu MathType — Phần mềm Desktop 100% Offline cho giáo viên Việt Nam chuyển đề từ ChatGPT, Gemini, Word sang MathType (Equation.DSMT4), Office Math, 6 mẫu PDF đẹp và Trộn đề GDPT 2018." />
+  <style>
+    :root {
+      --ink: #0f2a24;
+      --muted: #52635e;
+      --brand: #0f4c45;
+      --brand-hover: #0a3833;
+      --accent: #16a34a;
+      --soft: #f2f8f5;
+      --card: #ffffff;
+      --border: #dce7e2;
+      --bg: #f6faf8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #e9f5ef 0%, var(--bg) 42%, #ffffff 100%);
+      color: var(--ink); line-height: 1.6;
+    }
+
+    /* Floating Pill Navbar (NoteBoard Ink style) */
+    .nav-wrap {
+      position: sticky; top: 12px; z-index: 50; max-width: 1120px; margin: 12px auto 0; padding: 0 16px;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: 0 10px 30px rgba(15, 76, 69, 0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #16a34a, #0f4c45);
+      color: #fff; font-size: 22px; font-weight: 800; display: grid; place-items: center;
+    }
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: -0.2px; }
+    .brand-name span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--brand); }
+    .nav-cta {
+      background: var(--brand); color: #fff; text-decoration: none;
+      padding: 9px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      transition: background 0.15s; white-space: nowrap;
+    }
+    .nav-cta:hover { background: var(--brand-hover); }
+
+    /* Hero & Download Section */
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 16px 60px; }
+    .hero { text-align: center; max-width: 780px; margin: 18px auto 30px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 999px;
+      padding: 5px 14px; font-size: 12.5px; font-weight: 700; color: var(--brand);
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.5px; }
+    .hero p { margin: 0; font-size: 15.5px; color: var(--muted); }
+
+    .sys-bar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 18px; padding: 0 4px; font-size: 14px; color: var(--muted);
+    }
+    .sys-bar b { color: var(--ink); }
+
+    /* 3 Download Cards (matching NoteBoard Ink visual rhythm) */
+    .dl-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      margin-bottom: 42px;
+    }
+    .dl-card {
+      background: var(--card); border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 26px 24px 24px; display: flex; flex-direction: column;
+      box-shadow: 0 6px 22px rgba(15, 76, 69, 0.04); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .dl-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(15, 76, 69, 0.09); }
+    .dl-card.featured {
+      background: linear-gradient(180deg, #eff8f3 0%, #ffffff 65%);
+      border-color: #9dd4bc;
+    }
+    .dl-kicker {
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.6px; text-transform: uppercase;
+      color: #b45309; margin-bottom: 8px;
+    }
+    .dl-card.featured .dl-kicker { color: #0f766e; }
+    .dl-title { font-size: 21px; font-weight: 800; line-height: 1.25; margin: 0 0 16px; color: var(--ink); }
+    .dl-size { font-size: 34px; font-weight: 300; letter-spacing: -1px; margin-bottom: 14px; color: var(--ink); }
+    .dl-size span { font-size: 14px; font-weight: 600; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+    .dl-desc { font-size: 13.8px; color: var(--muted); margin: 0 0 24px; flex: 1; }
+    .dl-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; border-radius: 13px; padding: 13px 16px;
+      font-size: 15px; font-weight: 700; transition: all 0.15s;
+      border: 1.5px solid var(--border); color: var(--ink); background: #fff;
+    }
+    .dl-btn:hover { background: #f1f7f4; border-color: var(--brand); }
+    .dl-card.featured .dl-btn {
+      background: var(--brand); border-color: var(--brand); color: #fff;
+    }
+    .dl-card.featured .dl-btn:hover { background: var(--brand-hover); }
+
+    /* Section Headings */
+    .sec-head { text-align: center; max-width: 680px; margin: 48px auto 24px; }
+    .sec-head h2 { margin: 0 0 8px; font-size: 26px; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+    /* Features Grid */
+    .feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .feat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .feat-ico {
+      width: 42px; height: 42px; border-radius: 11px; background: var(--soft);
+      display: grid; place-items: center; font-size: 20px; margin-bottom: 12px;
+    }
+    .feat-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .feat-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* 3-Step Install & SmartScreen Guide */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .step-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .step-num {
+      display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 999px;
+      background: var(--brand); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 10px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .step-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    .smartscreen-note {
+      margin-top: 18px; background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706;
+      border-radius: 12px; padding: 14px 18px; font-size: 13.5px; color: #78350f;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 16px; text-align: center;
+      color: var(--muted); font-size: 13.5px; background: #fff;
+    }
+    footer a { color: var(--brand); font-weight: 700; text-decoration: none; }
+
+    /* Floating Zalo Support FAB */
+    .zalo-fab {
+      position: fixed; right: 20px; bottom: 20px; z-index: 80;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: #0068ff; color: #fff; text-decoration: none;
+      padding: 11px 18px; border-radius: 999px; font-weight: 700; font-size: 14px;
+      box-shadow: 0 10px 26px rgba(0, 104, 255, 0.35); transition: transform 0.15s;
+    }
+    .zalo-fab:hover { transform: translateY(-2px); background: #0055d4; }
+
+    @media (max-width: 900px) {
+      .dl-grid, .feat-grid, .steps-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="navbar">
+      <a href="#tai-ve" class="brand">
+        <div class="brand-logo">∑</div>
+        <div class="brand-name">ThienEdu <span>MathType</span></div>
+      </a>
+      <div class="nav-links">
+        <a href="#tai-ve" class="active">Tải về</a>
+        <a href="#tinh-nang">Tính năng</a>
+        <a href="#huong-dan">Hướng dẫn cài đặt</a>
+        <a href="https://zalo.me/0988250112" target="_blank" rel="noopener">Hỗ trợ Zalo</a>
+      </div>
+      <a href="#tai-ve" class="nav-cta">Tải ngay ↓</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <section class="hero" id="tai-ve">
+      <div class="hero-pill">✨ Phiên bản v2.0 • 100% Offline • Dùng thử miễn phí 5 lượt</div>
+      <h1>Tải ThienEdu MathType cho Windows</h1>
+      <p>
+        Dán trực tiếp đề Toán – Lí – Hóa – Sinh từ <b>ChatGPT / Gemini</b> hoặc mở file <b>Word</b>,
+        xuất chuẩn công thức <b>MathType (Equation.DSMT4)</b>, <b>6 mẫu PDF đẹp</b> và <b>Trộn đề GDPT 2018</b> chỉ trong vài giây.
+      </p>
+    </section>
+
+    <div class="sys-bar">
+      <div>Thiết bị hỗ trợ: <b>Windows 10 / 11 (64-bit)</b> • Không cần cài Python hay môi trường phụ</div>
+      <div>Tác giả: <b>Thầy Nguyễn Văn Thiện</b> • Zalo: <b>0988.250.112</b></div>
+    </div>
+
+    <section class="dl-grid">
+      <!-- Card 1: Online Small Installer -->
+      <article class="dl-card featured">
+        <div class="dl-kicker">Gợi ý cho phần lớn thầy cô</div>
+        <h2 class="dl-title">Bộ cài nhỏ qua mạng (Khuyên dùng)</h2>
+        <div class="dl-size" id="szOnline">1,96<span>MB</span></div>
+        <p class="dl-desc">
+          Tải siêu nhanh trong 1 giây. Tự động tải và cài đặt phiên bản <b>ThienEdu MathType</b> mới nhất,
+          tự tạo biểu tượng ngoài Desktop và mở ứng dụng ngay, không cần khởi động lại máy.
+        </p>
+        <a class="dl-btn" href="https://github.com/nguyenvanthien1812-ops/thienedu-mathtype/releases/latest/download/ThienEdu_MathType_OnlineSetup.exe">
+          Tải bộ cài nhỏ ↓
+        </a>
+      </article>
+
+      <!-- Card 2: Full Offline Setup .EXE -->
+      <article class="dl-card">
+        <div class="dl-kicker">Windows x64</div>
+        <h2 class="dl-title">Bộ cài đầy đủ (Offline)</h2>
+        <div class="dl-size" id="szSetup">167,52<span>MB</span></div>
+        <p class="dl-desc">
+          Tải trọn bộ <b>1 file .EXE duy nhất</b>. Phù hợp khi cài đặt cho máy tính không kết nối Internet
+          hoặc chép USB cài nhanh cho cả tổ chuyên môn.
+        </p>
+        <a class="dl-btn" href="https://github.com/nguyenvanthien1812-ops/thienedu-mathtype/releases/latest/download/ThienEdu_MathType_Setup.exe">
+          Tải bộ cài (.EXE) ↓
+        </a>
+      </article>
+
+      <!-- Card 3: Portable ZIP -->
+      <article class="dl-card">
+        <div class="dl-kicker">Windows x64</div>
+        <h2 class="dl-title">Bản Portable (Không cần cài)</h2>
+        <div class="dl-size" id="szPortable">231,35<span>MB</span></div>
+        <p class="dl-desc">
+          Giải nén và mở trực tiếp <b>MathTypeBoard.exe</b> thay cho trình cài đặt.
+          Phù hợp cho máy tính phòng tin học / trường học không cho cài phần mềm.
+        </p>
+        <a class="dl-btn" href="https://github.com/nguyenvanthien1812-ops/thienedu-mathtype/releases/latest/download/ThienEdu_MathType_Portable.zip">
+          Tải bản Portable ↓
+        </a>
+      </article>
+    </section>
+
+    <section id="tinh-nang">
+      <div class="sec-head">
+        <h2>Trọn bộ công cụ "ăn tiền" cho giáo viên ra đề</h2>
+        <p>Tối ưu toàn diện từ lúc nhận đề AI / Word cho tới khi in ấn phát cho học sinh.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-ico">⚡</div>
+          <h3>MathType chuẩn trong 5–10 giây</h3>
+          <p>Chuyển đồng loạt công thức LaTeX &amp; Office Math sang MathType OLE (<code>Equation.DSMT4</code>) đồng bộ 100% cỡ chữ, nháy đúp sửa trực tiếp bằng MathType 7.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🎲</div>
+          <h3>Trộn đề 4 phần (kể cả Tự luận)</h3>
+          <p>Đủ 8 chế độ đảo Phần I — đặc biệt có chế độ <b>Giữ nguyên vị trí đáp án đúng</b>, Phần II giữ ý a–d, xuất trọn bộ Word MathType + Excel/Word Bảng đáp án tổng hợp.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">📕</div>
+          <h3>Bộ 6 Mẫu PDF LaTeX đẹp mắt</h3>
+          <p>Chuẩn Bộ GD&amp;ĐT, Xanh Hiện đại, STEM, Phiếu BT 15p có ô điểm &amp; dòng kẻ tự luận, Đề 2 cột tiết kiệm giấy, Thi thử Đỏ Đô — kèm Logo trường &amp; Watermark.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">👥</div>
+          <h3>Bản Học sinh / Giáo viên &amp; Azota</h3>
+          <p>1 chạm xuất cặp Word MathType HS sạch (xóa lời giải &amp; gạch chân) + Bản GV kèm Bảng đáp án nhanh, bản chuẩn Azota và bảng Excel Google Forms.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">📚</div>
+          <h3>Chuyển hàng loạt cả thư mục</h3>
+          <p>Chuyển 1 lần hàng chục file <code>.docx</code> và <code>.doc</code> cũ sang Word MathType, tự lưu vào thư mục <code>KetQua_MathType</code> an toàn không ghi đè file gốc.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-ico">🖼️</div>
+          <h3>Ảnh song song &amp; Hướng dẫn trong app</h3>
+          <p>Dán ảnh chụp màn hình (<code>Ctrl+V</code>) xếp song song bên phải đề bài tiết kiệm giấy; tích hợp sẵn nút <b>❓ Hướng dẫn (F1)</b> chi tiết 8 chương ngay trong phần mềm.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="huong-dan">
+      <div class="sec-head">
+        <h2>Hướng dẫn cài đặt &amp; sử dụng nhanh trong 3 bước</h2>
+        <p>Thầy/cô cài đặt xong là dùng ngay miễn phí 5 lượt không cần đăng nhập.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Tải về &amp; Cài đặt 1 chạm</h3>
+          <p>Chọn <b>Bộ cài nhỏ qua mạng</b> (hoặc <b>Bộ cài đầy đủ Offline</b>) rồi mở file <code>.exe</code> vừa tải, bấm <b>Next → Install → Finish</b> là tự tạo biểu tượng ngoài Desktop.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Dán đề từ AI hoặc Mở file Word</h3>
+          <p>Mở <b>ThienEdu MathType</b>, dán đề copy từ ChatGPT/Gemini hoặc kéo–thả file <code>.docx</code> vào ứng dụng, sau đó bấm <b>📥 Xuất dữ liệu → Word (MathType)</b>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Đăng nhập Google &amp; Kích hoạt gói</h3>
+          <p>Sau 5 lượt dùng thử miễn phí, bấm nút <b>Đăng nhập bằng Google</b> để chọn Gmail của thầy/cô và liên hệ Zalo <b>0988.250.112</b> để kích hoạt gói 1 năm / 2 năm / Vĩnh viễn.</p>
+        </div>
+      </div>
+
+      <div class="smartscreen-note">
+        <b>💡 Lưu ý nhỏ khi cài đặt trên Windows 10/11:</b> Nếu màn hình xanh <i>"Windows protected your PC"</i> hiện lên ở lần mở file cài đặt đầu tiên, thầy/cô chỉ cần bấm dòng <b>More info (Thông tin thêm)</b> → bấm <b>Run anyway (Vẫn chạy)</b> để tiếp tục cài đặt hoàn toàn an toàn.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <b>ThienEdu MathType</b> — Phát triển bởi <b>Thầy Nguyễn Văn Thiện</b> •
+    Hỗ trợ Zalo: <a href="https://zalo.me/0988250112" target="_blank" rel="noopener">0988.250.112</a> •
+    <a href="https://github.com/nguyenvanthien1812-ops/thienedu-mathtype/releases" target="_blank" rel="noopener">Tất cả phiên bản (GitHub Releases)</a>
+  </footer>
+
+  <a class="zalo-fab" href="https://zalo.me/0988250112" target="_blank" rel="noopener" title="Nhắn Zalo hỗ trợ Thầy Nguyễn Văn Thiện">
+    💬 Zalo hỗ trợ: 0988.250.112
+  </a>
+</body>
+</html>
